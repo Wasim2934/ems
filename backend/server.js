@@ -5,7 +5,6 @@ import { connectDB } from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
 import employeeRoutes from './routes/employeeRoutes.js'
 import departmentRoutes from './routes/departmentRoutes.js'
-import { errorHandler, notFound } from './middleware/errorHandler.js'
 
 await connectDB()
 
@@ -22,8 +21,6 @@ app.get('/api/health', (req, res) => res.json({ success: true, data: { status: '
 app.use('/api/auth', authRoutes)
 app.use('/api/employees', employeeRoutes)
 app.use('/api/departments', departmentRoutes)
-app.use(notFound)
-app.use(errorHandler) 
 
 const port = Number(process.env.PORT) || 5000
 
